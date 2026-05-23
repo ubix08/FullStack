@@ -255,3 +255,4 @@ Run `/memory-compact` when context feels heavy.
 - [Contributing](./docs/contributing.md)
 - [Security Policy](./SECURITY.md)
 # FullStack
+# FullStack
