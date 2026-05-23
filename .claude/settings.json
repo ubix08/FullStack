@@ -1,0 +1,91 @@
+{
+  "model": "claude-sonnet-4-5",
+  "context": {
+    "always_include": [
+      "CLAUDE.md",
+      "AGENTS.md",
+      ".claude/memory/MEMORY.md"
+    ],
+    "auto_include": [
+      ".claude/rules/*.md",
+      ".claude/memory/architecture.md"
+    ]
+  },
+  "agents": {
+    "planner": {
+      "model": "claude-opus-4-5",
+      "description": "Decomposes requirements into structured task plans"
+    },
+    "architect": {
+      "model": "claude-opus-4-5",
+      "description": "System design and ADR management"
+    },
+    "frontend-dev": {
+      "model": "claude-sonnet-4-5",
+      "description": "React/Next.js UI implementation"
+    },
+    "backend-dev": {
+      "model": "claude-sonnet-4-5",
+      "description": "API routes and business logic"
+    },
+    "db-architect": {
+      "model": "claude-sonnet-4-5",
+      "description": "Prisma schema and migrations"
+    },
+    "tester": {
+      "model": "claude-sonnet-4-5",
+      "description": "Test suite generation and validation"
+    },
+    "reviewer": {
+      "model": "claude-opus-4-5",
+      "description": "Code review and QA enforcement"
+    },
+    "security-auditor": {
+      "model": "claude-opus-4-5",
+      "description": "Security audit and RBAC validation"
+    },
+    "deployment-engineer": {
+      "model": "claude-haiku-4-5",
+      "description": "CI/CD and deployment automation"
+    },
+    "doc-writer": {
+      "model": "claude-sonnet-4-5",
+      "description": "Documentation generation"
+    },
+    "product-manager": {
+      "model": "claude-sonnet-4-5",
+      "description": "Requirements and acceptance criteria"
+    }
+  },
+  "hooks": {
+    "PreToolUse": ".claude/hooks/pretooluse.sh",
+    "SessionStart": ".claude/hooks/sessionstart.sh",
+    "PostToolUse": ".claude/hooks/posttooluse.sh",
+    "SessionEnd": ".claude/hooks/sessionend.sh"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(pnpm *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(find * -name *)",
+      "Bash(grep *)",
+      "Bash(cat *)",
+      "Bash(ls *)",
+      "Bash(node *)",
+      "Bash(npx prisma *)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(sudo *)",
+      "Bash(curl * | bash)",
+      "Bash(wget * | sh)"
+    ]
+  },
+  "env": {
+    "CLAUDE_COST_TRACKING": "true",
+    "CLAUDE_LOG_LEVEL": "info",
+    "CLAUDE_MAX_TOKENS_PER_SESSION": "200000"
+  }
+}

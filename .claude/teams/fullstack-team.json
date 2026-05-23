@@ -1,0 +1,92 @@
+{
+  "team": "fullstack-squad",
+  "description": "Parallel execution team for full-stack feature development",
+  "coordination": "centralized",
+  "coordinator": "planner",
+  "members": [
+    {
+      "id": "planner",
+      "agent": ".claude/agents/planner.md",
+      "model": "claude-opus-4-5",
+      "role": "coordinator",
+      "parallelizable": false
+    },
+    {
+      "id": "architect",
+      "agent": ".claude/agents/architect.md",
+      "model": "claude-opus-4-5",
+      "role": "design",
+      "parallelizable": false,
+      "waitFor": ["planner"]
+    },
+    {
+      "id": "db-architect",
+      "agent": ".claude/agents/db-architect.md",
+      "model": "claude-sonnet-4-5",
+      "role": "implementation",
+      "parallelizable": true,
+      "waitFor": ["architect"],
+      "contextBoundary": ".claude/skills/db/SKILL.md"
+    },
+    {
+      "id": "backend-dev",
+      "agent": ".claude/agents/backend-dev.md",
+      "model": "claude-sonnet-4-5",
+      "role": "implementation",
+      "parallelizable": true,
+      "waitFor": ["db-architect"],
+      "contextBoundary": ".claude/skills/backend/SKILL.md"
+    },
+    {
+      "id": "frontend-dev",
+      "agent": ".claude/agents/frontend-dev.md",
+      "model": "claude-sonnet-4-5",
+      "role": "implementation",
+      "parallelizable": true,
+      "waitFor": ["backend-dev"],
+      "contextBoundary": ".claude/skills/frontend/SKILL.md"
+    },
+    {
+      "id": "tester",
+      "agent": ".claude/agents/tester.md",
+      "model": "claude-sonnet-4-5",
+      "role": "qa",
+      "parallelizable": false,
+      "waitFor": ["backend-dev", "frontend-dev"]
+    },
+    {
+      "id": "reviewer",
+      "agent": ".claude/agents/reviewer.md",
+      "model": "claude-opus-4-5",
+      "role": "review",
+      "parallelizable": false,
+      "waitFor": ["tester"]
+    },
+    {
+      "id": "security-auditor",
+      "agent": ".claude/agents/security-auditor.md",
+      "model": "claude-opus-4-5",
+      "role": "security",
+      "parallelizable": true,
+      "waitFor": ["tester"],
+      "trigger": "security-sensitive-files-changed"
+    },
+    {
+      "id": "deployment-engineer",
+      "agent": ".claude/agents/deployment-engineer.md",
+      "model": "claude-haiku-4-5",
+      "role": "deployment",
+      "parallelizable": false,
+      "waitFor": ["reviewer", "security-auditor"],
+      "requiresHumanApproval": ["production"]
+    }
+  ],
+  "communication": {
+    "sharedFiles": [
+      "CLAUDE.md",
+      ".claude/memory/MEMORY.md",
+      ".claude/memory/tasks/"
+    ],
+    "mailbox": ".claude/memory/agent-messages/"
+  }
+}
